@@ -1,0 +1,11 @@
+{
+  "name": "مطمئن - تطبيق الصلاة ومساعد الخشوع",
+  "description": "تطبيق إسلامي دقيق لمواقيت الصلاة والأذان ومؤقت السور والصلوات للمذاهب الإسلامية الثمانية، وصندوق التبرعات والصدقات الجارية والحسابات البنكية ومصلح الصلاة",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
+
