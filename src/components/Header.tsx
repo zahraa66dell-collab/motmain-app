@@ -91,18 +91,15 @@ export const Header: React.FC<HeaderProps> = ({
                 id="header-gps-btn"
                 onClick={onRefreshGPS}
                 disabled={isLocatingGPS}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-all hover:border-emerald-500/50 active:scale-95 shadow-sm"
-                title="تحديد وتحديث موقع GPS لمواقيت الصلاة"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-950/70 hover:bg-emerald-900 text-emerald-200 border border-emerald-600/50 transition-all hover:border-emerald-400 active:scale-95 shadow-sm"
+                title="تحديث موقعي المباشر عبر إحداثيات GPS"
               >
                 {isLocatingGPS ? (
                   <RotateCw className="w-3.5 h-3.5 text-amber-400 animate-spin" />
                 ) : (
                   <Navigation className="w-3.5 h-3.5 text-emerald-400" />
                 )}
-                <span className="font-mono text-emerald-300">GPS:</span>
-                <span className="max-w-[90px] truncate text-slate-300">
-                  {location ? location.city : 'تحديد الموقع'}
-                </span>
+                <span>تحديث موقعي المباشر</span>
               </button>
             )}
 

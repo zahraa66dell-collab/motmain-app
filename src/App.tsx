@@ -28,7 +28,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   autoAdvanceSteps: true
 };
 
-const DEFAULT_LOCATION: LocationData = POPULAR_CITIES[0]; // Makkah standard
+const MAKKAH_FALLBACK_LOCATION: LocationData = POPULAR_CITIES[0]; // Makkah fallback only on permission denied
 
 export default function App() {
   // Load settings from localStorage or fallback
@@ -46,7 +46,7 @@ export default function App() {
     return DEFAULT_SETTINGS;
   });
 
-  // Load location from localStorage or fallback
+  // Load location from localStorage or initial searching placeholder
   const [location, setLocation] = useState<LocationData>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_LOCATION_KEY);
@@ -54,7 +54,15 @@ export default function App() {
     } catch {
       // ignore
     }
-    return DEFAULT_LOCATION;
+    // Initial neutral placeholder until GPS responds
+    return {
+      city: 'جاري تحديد موقعك...',
+      country: 'عبر GPS المباشر',
+      latitude: 33.3152, // Neutral center
+      longitude: 44.3661,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Baghdad',
+      isCustom: false
+    };
   });
 
   const [isLocatingGPS, setIsLocatingGPS] = useState<boolean>(false);
@@ -75,17 +83,19 @@ export default function App() {
     }
   }, [settings]);
 
-  // Save location when changed
+  // Save location when changed (if valid and established)
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_LOCATION_KEY, JSON.stringify(location));
+      if (location.city !== 'جاري تحديد موقعك...') {
+        localStorage.setItem(STORAGE_LOCATION_KEY, JSON.stringify(location));
+      }
     } catch {
       // ignore
     }
   }, [location]);
 
-  // GPS fetch function
-  const handleFetchGPS = useCallback(async (showPrompt = true) => {
+  // GPS fetch function with strict Permission Denied Makkah fallback rule
+  const handleFetchGPS = useCallback(async (isUserInitiated = false) => {
     setIsLocatingGPS(true);
     setGpsMessage('جاري تحديد موقعك الجغرافي الدقيق عبر GPS...');
     try {
@@ -94,18 +104,28 @@ export default function App() {
       setGpsMessage(`تم تحديث موقع GPS بنجاح: ${gpsLoc.city} (${gpsLoc.latitude}°, ${gpsLoc.longitude}°)`);
       setTimeout(() => setGpsMessage(null), 5000);
     } catch (err: any) {
-      if (showPrompt) {
-        setGpsMessage(err?.message || 'تعذر تحديد موقع GPS');
-        setTimeout(() => setGpsMessage(null), 6000);
+      // Only set Makkah as default fallback if user explicitly denied GPS permission
+      if (err?.isDenied || err?.code === 1) {
+        setLocation(MAKKAH_FALLBACK_LOCATION);
+        setGpsMessage('تم رفض إذن الوصول إلى موقع GPS من المتصفح - تم تعيين مكة المكرمة كخيار بديل. يمكنك تفعيل الموقع بالضغط على "تحديث موقعي المباشر".');
+        setTimeout(() => setGpsMessage(null), 8000);
+      } else {
+        // For temporary network timeout or weak signal, keep existing location or notify
+        if (isUserInitiated) {
+          setGpsMessage(err?.message || 'تعذر تحديد موقع GPS، يرجى المحاولة مرة أخرى');
+          setTimeout(() => setGpsMessage(null), 6000);
+        }
       }
     } finally {
       setIsLocatingGPS(false);
     }
   }, []);
 
-  // Automatic silent GPS attempt on initial load if not already custom
+  // Run immediate GPS search on startup
   useEffect(() => {
-    if (!location.isCustom && 'geolocation' in navigator) {
+    // If not yet fetched custom GPS location, trigger GPS immediately
+    const hasSavedLocation = localStorage.getItem(STORAGE_LOCATION_KEY);
+    if (!hasSavedLocation || !location.isCustom) {
       handleFetchGPS(false);
     }
   }, [handleFetchGPS, location.isCustom]);

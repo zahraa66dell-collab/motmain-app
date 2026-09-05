@@ -103,19 +103,24 @@ export async function getCurrentGPSLocation(): Promise<LocationData> {
       },
       (error) => {
         let msg = 'تعذر الحصول على إحداثيات GPS';
+        let isDenied = false;
         if (error.code === error.PERMISSION_DENIED) {
           msg = 'تم رفض إذن الوصول إلى موقع GPS من المتصفح';
+          isDenied = true;
         } else if (error.code === error.POSITION_UNAVAILABLE) {
           msg = 'إشارة GPS غير متوفرة حالياً';
         } else if (error.code === error.TIMEOUT) {
           msg = 'انتهت مهلة انتظار استجابة GPS';
         }
-        reject(new Error(msg));
+        const err: any = new Error(msg);
+        err.code = error.code;
+        err.isDenied = isDenied;
+        reject(err);
       },
       {
         enableHighAccuracy: true,
         timeout: 10000,
-        maximumAge: 60000
+        maximumAge: 0
       }
     );
   });

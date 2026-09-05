@@ -184,16 +184,51 @@ export interface BankAccount {
   createdAt: number;
 }
 
+export type DonationScope = 'local_iraq' | 'international';
+
+export type PaymentMethodType = 
+  | 'zain_cash' 
+  | 'qi_card' 
+  | 'western_union' 
+  | 'visa_mastercard' 
+  | 'usdt_trc20' 
+  | 'usdt_erc20' 
+  | 'bank_transfer'
+  | 'other';
+
+export interface DonationChannel {
+  id: string;
+  type: PaymentMethodType;
+  scope: DonationScope;
+  titleAr: string;
+  providerName: string;
+  accountNumber: string; // Phone for ZainCash, Card number for QiCard, Wallet for USDT, IBAN for bank
+  accountHolder: string;
+  secondaryInfo?: string; // e.g. SWIFT, City/Country, Network name
+  country: string;
+  city?: string;
+  currency: string;
+  instructionsAr?: string;
+  qrCodeUrl?: string;
+  notesAr?: string;
+  isActive: boolean;
+  isFeatured?: boolean;
+  order: number;
+}
+
 export interface DonationTransferNotice {
   id: string;
-  accountId: string;
+  accountId?: string;
   bankName: string;
+  paymentMethod?: string;
   donorName?: string;
   amount?: number;
   currency: string;
   referenceNumber?: string;
   date: string;
   note?: string;
+  receiptImageUrl?: string;
+  status?: 'pending' | 'verified' | 'rejected';
   timestamp: number;
 }
 

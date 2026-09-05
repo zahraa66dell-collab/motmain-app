@@ -206,15 +206,15 @@ export const PrayerTimesCard: React.FC<PrayerTimesCardProps> = ({
                   id="btn-refresh-gps-times"
                   onClick={onRefreshGPS}
                   disabled={isLocatingGPS}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-all hover:text-emerald-300 shadow-sm"
-                  title="تحديث موقع GPS"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-200 border border-emerald-600/50 hover:border-emerald-400 transition-all shadow-md active:scale-95"
+                  title="تحديث موقعي المباشر عبر إحداثيات GPS"
                 >
                   {isLocatingGPS ? (
                     <RotateCw className="w-3.5 h-3.5 text-amber-400 animate-spin" />
                   ) : (
                     <Navigation className="w-3.5 h-3.5 text-emerald-400" />
                   )}
-                  <span>تحديث GPS</span>
+                  <span>تحديث موقعي المباشر</span>
                 </button>
               )}
 

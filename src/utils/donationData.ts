@@ -1,4 +1,4 @@
-import { BankAccount, DonationCategoryType } from '../types/prayer';
+import { BankAccount, DonationCategoryType, DonationChannel } from '../types/prayer';
 
 export const DONATION_CATEGORIES: { id: DonationCategoryType; nameAr: string; iconName: string; description: string }[] = [
   {
@@ -189,6 +189,141 @@ export function generateShareText(account: BankAccount): string {
   }
   if (account.notesAr) {
     text += `ℹ️ *ملاحظات:* ${account.notesAr}\n`;
+  }
+  text += `\nجزاكم الله خيراً وتقبل الله طاعتكم وصدقاتكم 🤲`;
+  return text;
+}
+
+export const DEFAULT_DONATION_CHANNELS: DonationChannel[] = [
+  // 1. زين كاش (العراق)
+  {
+    id: 'chan-zaincash-iq',
+    type: 'zain_cash',
+    scope: 'local_iraq',
+    titleAr: 'محفظة زين كاش (ZainCash)',
+    providerName: 'زين كاش العراق',
+    accountNumber: '07801234567',
+    accountHolder: 'مشروع تطبيق مطمئن - صدقة جارية',
+    secondaryInfo: 'محفظة رقمية معتمدة للدفع الفوري داخل العراق',
+    country: 'العراق',
+    city: 'بغداد والمحافظات',
+    currency: 'IQD',
+    instructionsAr: 'افتح تطبيق زين كاش > اختر (تحويل أموال) > أدخل رقم المحفظة أو امسح الباركود، ثم ارفع صورة الوصل للتأكيد.',
+    notesAr: 'يتم التحويل بالدينار العراقي مباشرة وبدون تأخير.',
+    isActive: true,
+    isFeatured: true,
+    order: 1
+  },
+  // 2. كي كارت (العراق)
+  {
+    id: 'chan-qicard-iq',
+    type: 'qi_card',
+    scope: 'local_iraq',
+    titleAr: 'بطاقة كي كارت (Qi Card / مصرف الرافدين)',
+    providerName: 'كي كارت Qi Services',
+    accountNumber: '9876 5432 1098 7654',
+    accountHolder: 'صندوق الصدقات - مشروع مطمئن',
+    secondaryInfo: 'حساب بطاقة كي كارت وماستركارد مصرف الرافدين والرشيد',
+    country: 'العراق',
+    currency: 'IQD',
+    instructionsAr: 'يمكن التحويل عبر تطبيق خدمات كي (Qi Services) أو من أي منفذ كشك صرافة كي كارت معتمد داخل العراق.',
+    notesAr: 'تحويل مباشر من بطاقة إلى بطاقة.',
+    isActive: true,
+    isFeatured: true,
+    order: 2
+  },
+  // 3. Western Union (دولي)
+  {
+    id: 'chan-western-union',
+    type: 'western_union',
+    scope: 'international',
+    titleAr: 'حوالة ويسترن يونيون (Western Union)',
+    providerName: 'Western Union International',
+    accountNumber: '+964 780 123 4567',
+    accountHolder: 'AHMED ALI HASSAN (أحمد علي حسن)',
+    secondaryInfo: 'الدولة: Iraq / المدينة: Baghdad',
+    country: 'العراق (Iraq)',
+    city: 'بغداد (Baghdad)',
+    currency: 'USD',
+    instructionsAr: 'يرجى إرسال الحوالة باسم المستلم الموضح، ثم رفع صورة إيصال الحوالة مع رقم التحويل السري (MTCN) المكون من 10 أرقام.',
+    notesAr: 'تصل من أي وكيل ويسترن يونيون حول العالم أو عبر الموقع الإلكتروني/التطبيق.',
+    isActive: true,
+    isFeatured: true,
+    order: 3
+  },
+  // 4. Visa & MasterCard / تحويل بنكي دولي (IBAN & SWIFT)
+  {
+    id: 'chan-visa-mastercard',
+    type: 'visa_mastercard',
+    scope: 'international',
+    titleAr: 'بطاقات فيزا / ماستركارد والتحويل البنكي الدولي',
+    providerName: 'مصرف بغداد الدولي / Bank of Baghdad',
+    accountNumber: 'IQ45BABI0000001234567890123',
+    accountHolder: 'Motmaen Islamic Trust',
+    secondaryInfo: 'كود السويفت: BABIIQBA',
+    country: 'العراق / دولي',
+    currency: 'USD',
+    instructionsAr: 'تحويل بنكي دولي مباشر وسريع يقبل بطاقات الائتمان وحوالات الآيبان والسويفت من كافة أنحاء العالم.',
+    notesAr: 'الآيبان الدولي المعتمد لاستقبال الحوالات الخارجية بالدولار واليورو.',
+    isActive: true,
+    isFeatured: true,
+    order: 4
+  },
+  // 5. USDT TRC-20
+  {
+    id: 'chan-usdt-trc20',
+    type: 'usdt_trc20',
+    scope: 'international',
+    titleAr: 'عملة رقمية USDT (شبكة TRC-20 Tron)',
+    providerName: 'Tether USDT (TRC-20)',
+    accountNumber: 'TYDddkWfKqM86gL98gCqm95fLqQ72XqABC',
+    accountHolder: 'Motmaen Crypto Donation Fund',
+    secondaryInfo: 'شبكة TRC-20 (Tron Network) - رسوم تحويل منخفضة وسريعة',
+    country: 'عالمي (Global)',
+    currency: 'USDT',
+    instructionsAr: 'يرجى إرسال عملة USDT عبر شبكة TRC-20 حصراً. التحويل على أي شبكة أخرى قد يؤدي إلى فقدان الرصيد.',
+    notesAr: 'يمكن التحويل عبر منصات باينانس Binance أو بايبيت Bybit أو محافظ Trust Wallet و TronLink.',
+    isActive: true,
+    isFeatured: true,
+    order: 5
+  },
+  // 6. USDT ERC-20
+  {
+    id: 'chan-usdt-erc20',
+    type: 'usdt_erc20',
+    scope: 'international',
+    titleAr: 'عملة رقمية USDT (شبكة ERC-20 Ethereum)',
+    providerName: 'Tether USDT (ERC-20)',
+    accountNumber: '0x71C836642F4A41300d56ABC844DA750058b849A2',
+    accountHolder: 'Motmaen Crypto Donation Fund',
+    secondaryInfo: 'شبكة ERC-20 (Ethereum Network)',
+    country: 'عالمي (Global)',
+    currency: 'USDT',
+    instructionsAr: 'يرجى التأكد من اختيار شبكة Ethereum (ERC-20) في محفظتك قبل إرسال الرصيد.',
+    notesAr: 'شبكة الإيثيريوم المعتمدة عالمياً.',
+    isActive: true,
+    isFeatured: false,
+    order: 6
+  }
+];
+
+export function generateChannelShareText(channel: DonationChannel): string {
+  let text = `🌙 *بيانات التبرع - ${channel.titleAr}*\n`;
+  text += `📌 *الجهة / الوسيلة:* ${channel.providerName}\n`;
+  text += `👤 *المستفيد:* ${channel.accountHolder}\n`;
+  text += `🔢 *الرقم / العنوان:*\n${channel.accountNumber}\n`;
+
+  if (channel.secondaryInfo) {
+    text += `🌐 *معلومات إضافية:* ${channel.secondaryInfo}\n`;
+  }
+  if (channel.currency) {
+    text += `💰 *العملة المقبولة:* ${channel.currency}\n`;
+  }
+  if (channel.country) {
+    text += `📍 *الدولة / النطاق:* ${channel.country}\n`;
+  }
+  if (channel.instructionsAr) {
+    text += `📋 *طريقة التحويل:* ${channel.instructionsAr}\n`;
   }
   text += `\nجزاكم الله خيراً وتقبل الله طاعتكم وصدقاتكم 🤲`;
   return text;
