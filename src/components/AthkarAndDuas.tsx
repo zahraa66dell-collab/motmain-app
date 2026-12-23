@@ -32,9 +32,9 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
   };
 
   const filteredAthkar = ATHKAR_LIST.filter(item => {
-    if (activeCategory === 'all') return true;
+    if (activeCategory === 'all') return Boolean(item.mazhab);
     if (activeCategory === 'current_mazhab') {
-      return item.mazhab === settings.mazhab || item.category === 'tasbih_zahra' || item.category === 'general';
+      return item.mazhab === settings.mazhab;
     }
     if (activeCategory === 'tasbih_zahra') return item.category === 'tasbih_zahra';
     if (activeCategory === 'general') return item.category === 'general';
@@ -44,6 +44,8 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
     }
     return true;
   });
+
+  const isBrowsingMazhabs = activeCategory === 'all' || activeCategory.startsWith('mazhab_');
 
   return (
     <div className="space-y-6">
@@ -60,7 +62,7 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
             </span>
           </div>
           <p className="text-xs md:text-sm text-slate-300 mt-1">
-            أذكار ما بعد الصلاة والتعقيبات المعتمدة لجميع المذاهب الإسلامية الثمانية مع تسبيح الزهراء عليها السلام.
+            تعقيبات وأدعية ما بعد الصلاة مفصولة لكل مذهب من المذاهب الإسلامية الثمانية على حدة، مع قسم مستقل لتسبيح الزهراء والأذكار العامة.
           </p>
         </div>
 
@@ -97,23 +99,37 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
             id="athkar-filter-all"
             onClick={() => setActiveCategory('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-              activeCategory === 'all' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+              isBrowsingMazhabs ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
-            جميع المذاهب
+            تعقيبات كل مذهب
           </button>
         </div>
       </div>
 
-      {/* Mazhab Sub-filters when viewing all */}
-      {activeCategory === 'all' && (
+      {/* Mazhab Sub-filters when viewing all mazhabs or a specific mazhab */}
+      {isBrowsingMazhabs && (
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-          <span className="text-xs text-slate-400 font-semibold whitespace-nowrap pl-2">تصفية حسب المذهب:</span>
+          <span className="text-xs text-slate-400 font-semibold whitespace-nowrap pl-2">اختر المذهب:</span>
+          <button
+            onClick={() => setActiveCategory('all')}
+            className={`px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap transition-all ${
+              activeCategory === 'all'
+                ? 'bg-emerald-600 text-white border-emerald-400 font-bold'
+                : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700'
+            }`}
+          >
+            الكل
+          </button>
           {MAZHABS_LIST.map(m => (
             <button
               key={m.id}
               onClick={() => setActiveCategory(`mazhab_${m.id}`)}
-              className="px-2.5 py-1 rounded-lg text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap"
+              className={`px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap transition-all ${
+                activeCategory === `mazhab_${m.id}`
+                  ? 'bg-emerald-600 text-white border-emerald-400 font-bold'
+                  : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700'
+              }`}
             >
               {m.nameAr}
             </button>
@@ -126,6 +142,7 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
         {filteredAthkar.map(item => {
           const count = completedDhikrs[item.id] || 0;
           const isDone = count >= item.repetition;
+          const itemMazhab = item.mazhab ? getMazhabInfo(item.mazhab) : null;
 
           return (
             <div
@@ -137,9 +154,16 @@ export const AthkarAndDuas: React.FC<AthkarAndDuasProps> = ({ settings }) => {
             >
               <div className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-3">
                 <div>
-                  <h3 className="font-bold text-base text-slate-100 font-['Amiri']">
-                    {item.title}
-                  </h3>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="font-bold text-base text-slate-100 font-['Amiri']">
+                      {item.title}
+                    </h3>
+                    {itemMazhab && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 font-semibold">
+                        {itemMazhab.shortName}
+                      </span>
+                    )}
+                  </div>
                   {item.reference && (
                     <span className="text-[10px] text-emerald-400">
                       المصدر: {item.reference}

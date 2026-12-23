@@ -4,7 +4,6 @@ import { PrayerTimesCard } from './components/PrayerTimesCard';
 import { SurahPrayerTimer } from './components/SurahPrayerTimer';
 import { TasbeehCounter } from './components/TasbeehCounter';
 import { AthkarAndDuas } from './components/AthkarAndDuas';
-import { DonationBox } from './components/DonationBox';
 import { SettingsModal } from './components/SettingsModal';
 import { PrayerFixerModal } from './components/PrayerFixerModal';
 import { AppSettings, LocationData, MazhabType } from './types/prayer';
@@ -68,7 +67,7 @@ export default function App() {
   const [isLocatingGPS, setIsLocatingGPS] = useState<boolean>(false);
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<'times' | 'timer' | 'tasbeeh' | 'athkar' | 'donation'>('times');
+  const [activeTab, setActiveTab] = useState<'times' | 'timer' | 'tasbeeh' | 'athkar'>('times');
   const [selectedTimerPrayerId, setSelectedTimerPrayerId] = useState<string>('fajr');
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
   const [isPrayerFixerModalOpen, setIsPrayerFixerModalOpen] = useState<boolean>(false);
@@ -224,8 +223,6 @@ export default function App() {
         {activeTab === 'tasbeeh' && <TasbeehCounter />}
 
         {activeTab === 'athkar' && <AthkarAndDuas settings={settings} />}
-
-        {activeTab === 'donation' && <DonationBox />}
       </main>
 
       {/* Footer info */}
@@ -234,7 +231,7 @@ export default function App() {
           تطبيق مطمئن - الصلاة معراج المؤمن وقرة عين المتقين
         </p>
         <p>
-          مواقيت فلكية دقيقة عبر GPS وأحكام الصلاة لـ 8 مذاهب إسلامية • مؤقت السور والصلوات • التسبيح ومصلح الصلاة • صندوق التبرعات والصدقات الجارية
+          مواقيت فلكية دقيقة عبر GPS وأحكام الصلاة لـ 8 مذاهب إسلامية • مؤقت السور والصلوات • التسبيح ومصلح الصلاة
         </p>
       </footer>
 

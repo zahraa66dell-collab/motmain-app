@@ -75,9 +75,9 @@ export function generatePrayerSteps(
   const surah1Duration = Math.max(5, Math.round(calculateSurahDuration(surah1, pace)));
   const surah2Duration = Math.max(5, Math.round(calculateSurahDuration(surah2, pace)));
   const takbirDuration = Math.max(3, Math.round(4 * paceMultiplier));
-  const rukuDuration = Math.max(4, Math.round(6 * paceMultiplier));
+  const rukuDuration = Math.max(4, Math.round(6 * paceMultiplier)) + 1;
   const qiyamDuration = Math.max(2, Math.round(3 * paceMultiplier));
-  const sujoodDuration = Math.max(4, Math.round(6 * paceMultiplier));
+  const sujoodDuration = Math.max(4, Math.round(6 * paceMultiplier)) + 1;
   const julusDuration = Math.max(2, Math.round(3 * paceMultiplier));
   const qunootDuration = Math.max(4, Math.round(8 * paceMultiplier));
   const tashahhudDuration = Math.max(5, Math.round(8 * paceMultiplier));

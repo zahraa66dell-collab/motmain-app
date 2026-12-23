@@ -9,7 +9,6 @@ import {
   ShieldAlert,
   ChevronDown,
   Check,
-  HeartHandshake,
   Navigation,
   RotateCw
 } from 'lucide-react';
@@ -20,8 +19,8 @@ import { MAZHABS_LIST, getMazhabInfo } from '../utils/mazhabData';
 interface HeaderProps {
   settings: AppSettings;
   location?: LocationData;
-  activeTab: 'times' | 'timer' | 'tasbeeh' | 'athkar' | 'donation';
-  setActiveTab: (tab: 'times' | 'timer' | 'tasbeeh' | 'athkar' | 'donation') => void;
+  activeTab: 'times' | 'timer' | 'tasbeeh' | 'athkar';
+  setActiveTab: (tab: 'times' | 'timer' | 'tasbeeh' | 'athkar') => void;
   onOpenSettingsModal: () => void;
   onOpenPrayerFixer?: () => void;
   onSelectMazhab: (mazhab: MazhabType) => void;
@@ -102,21 +101,6 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>تحديث موقعي المباشر</span>
               </button>
             )}
-
-            {/* Donation Quick Button */}
-            <button
-              id="header-donation-btn"
-              onClick={() => setActiveTab('donation')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 shadow-sm border ${
-                activeTab === 'donation'
-                  ? 'bg-emerald-600 text-white border-emerald-400'
-                  : 'bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-300 border-emerald-700/60'
-              }`}
-              title="صندوق التبرعات والصدقات الجارية"
-            >
-              <HeartHandshake className="w-3.5 h-3.5 text-amber-400" />
-              <span>صندوق التبرعات</span>
-            </button>
 
             {/* Prayer Fixer Button */}
             {onOpenPrayerFixer && (
@@ -258,22 +242,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <BookOpen className="w-4 h-4" />
             <span>تعقيبات وأدعية المذاهب</span>
-          </button>
-
-          <button
-            id="nav-tab-donation"
-            onClick={() => setActiveTab('donation')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all whitespace-nowrap ${
-              activeTab === 'donation'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/60'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-            }`}
-          >
-            <HeartHandshake className="w-4 h-4 text-amber-300" />
-            <span>صندوق التبرعات</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
-              صدقة جارية
-            </span>
           </button>
         </nav>
       </div>

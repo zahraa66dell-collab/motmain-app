@@ -353,7 +353,7 @@ export const SurahPrayerTimer: React.FC<SurahPrayerTimerProps> = ({
             >
               {QURAN_SURAHS.filter(s => s.id !== 1).map(s => (
                 <option key={s.id} value={s.id}>
-                  سورة {s.nameAr} ({s.versesCount} آيات - ~{calculateSurahDuration(s, pace)} ثانية)
+                  سورة {s.nameAr} ({s.versesCount} آيات - {calculateSurahDuration(s, pace)} ثانية)
                 </option>
               ))}
             </select>
@@ -375,7 +375,7 @@ export const SurahPrayerTimer: React.FC<SurahPrayerTimerProps> = ({
             >
               {QURAN_SURAHS.filter(s => s.id !== 1).map(s => (
                 <option key={s.id} value={s.id}>
-                  سورة {s.nameAr} ({s.versesCount} آيات - ~{calculateSurahDuration(s, pace)} ثانية)
+                  سورة {s.nameAr} ({s.versesCount} آيات - {calculateSurahDuration(s, pace)} ثانية)
                 </option>
               ))}
             </select>

@@ -26,6 +26,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 4,
     revelationType: 'مكية',
     estimatedWords: 15,
+    durationSeconds: 10,
     recommendedFor: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'nafilah'],
     verses: [
       { number: 1, text: 'قُلْ هُوَ اللَّهُ أَحَدٌ' },
@@ -41,6 +42,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 3,
     revelationType: 'مكية',
     estimatedWords: 10,
+    durationSeconds: 8,
     recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ' },
@@ -55,6 +57,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 5,
     revelationType: 'مكية',
     estimatedWords: 30,
+    durationSeconds: 15,
     recommendedFor: ['fajr', 'dhuhr', 'maghrib', 'isha', 'nafilah'],
     verses: [
       { number: 1, text: 'إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ' },
@@ -71,6 +74,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 5,
     revelationType: 'مكية',
     estimatedWords: 23,
+    durationSeconds: 13,
     recommendedFor: ['fajr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ' },
@@ -87,6 +91,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 6,
     revelationType: 'مكية',
     estimatedWords: 20,
+    durationSeconds: 15,
     recommendedFor: ['fajr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ' },
@@ -98,12 +103,30 @@ export const QURAN_SURAHS: SurahItem[] = [
     ]
   },
   {
+    id: 111,
+    nameAr: 'المسد',
+    englishName: 'Al-Masad',
+    versesCount: 5,
+    revelationType: 'مكية',
+    estimatedWords: 23,
+    durationSeconds: 12,
+    recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
+    verses: [
+      { number: 1, text: 'تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ' },
+      { number: 2, text: 'مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ' },
+      { number: 3, text: 'سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ' },
+      { number: 4, text: 'وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ' },
+      { number: 5, text: 'فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ' }
+    ]
+  },
+  {
     id: 110,
     nameAr: 'النصر',
     englishName: 'An-Nasr',
     versesCount: 3,
     revelationType: 'مدنية',
     estimatedWords: 19,
+    durationSeconds: 10,
     recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ' },
@@ -118,6 +141,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 6,
     revelationType: 'مكية',
     estimatedWords: 26,
+    durationSeconds: 11,
     recommendedFor: ['fajr', 'maghrib', 'nafilah'],
     verses: [
       { number: 1, text: 'قُلْ يَا أَيُّهَا الْكَافِرُونَ' },
@@ -135,6 +159,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 7,
     revelationType: 'مكية',
     estimatedWords: 25,
+    durationSeconds: 16,
     recommendedFor: ['dhuhr', 'asr', 'maghrib'],
     verses: [
       { number: 1, text: 'أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ' },
@@ -153,6 +178,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 4,
     revelationType: 'مكية',
     estimatedWords: 17,
+    durationSeconds: 11,
     recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'لِإِيلَافِ قُرَيْشٍ' },
@@ -168,6 +194,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 5,
     revelationType: 'مكية',
     estimatedWords: 23,
+    durationSeconds: 13,
     recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ' },
@@ -178,17 +205,102 @@ export const QURAN_SURAHS: SurahItem[] = [
     ]
   },
   {
+    id: 104,
+    nameAr: 'الهمزة',
+    englishName: 'Al-Humazah',
+    versesCount: 9,
+    revelationType: 'مكية',
+    estimatedWords: 33,
+    durationSeconds: 20,
+    recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
+    verses: [
+      { number: 1, text: 'وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ' },
+      { number: 2, text: 'الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ' },
+      { number: 3, text: 'يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ' },
+      { number: 4, text: 'كَلَّا ۖ لَيُنبَذَنَّ فِي الْحُطَمَةِ' },
+      { number: 5, text: 'وَمَا أَدْرَاكَ مَا الْحُطَمَةُ' },
+      { number: 6, text: 'نَارُ اللَّهِ الْمُوقَدَةُ' },
+      { number: 7, text: 'الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ' },
+      { number: 8, text: 'إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ' },
+      { number: 9, text: 'فِي عَمَدٍ مُّمَدَّدَةٍ' }
+    ]
+  },
+  {
     id: 103,
     nameAr: 'العصر',
     englishName: 'Al-Asr',
     versesCount: 3,
     revelationType: 'مكية',
     estimatedWords: 14,
+    durationSeconds: 11,
     recommendedFor: ['asr', 'maghrib', 'isha'],
     verses: [
       { number: 1, text: 'وَالْعَصْرِ' },
       { number: 2, text: 'إِنَّ الْإِنسَانَ لَفِي خُسْرٍ' },
       { number: 3, text: 'إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ' }
+    ]
+  },
+  {
+    id: 102,
+    nameAr: 'التكاثر',
+    englishName: 'At-Takathur',
+    versesCount: 8,
+    revelationType: 'مكية',
+    estimatedWords: 28,
+    durationSeconds: 17,
+    recommendedFor: ['dhuhr', 'asr', 'maghrib', 'isha'],
+    verses: [
+      { number: 1, text: 'أَلْهَاكُمُ التَّكَاثُرُ' },
+      { number: 2, text: 'حَتَّىٰ زُرْتُمُ الْمَقَابِرَ' },
+      { number: 3, text: 'كَلَّا سَوْفَ تَعْلَمُونَ' },
+      { number: 4, text: 'ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ' },
+      { number: 5, text: 'كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ' },
+      { number: 6, text: 'لَتَرَوُنَّ الْجَحِيمَ' },
+      { number: 7, text: 'ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ' },
+      { number: 8, text: 'ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ' }
+    ]
+  },
+  {
+    id: 101,
+    nameAr: 'القارعة',
+    englishName: 'Al-Qariah',
+    versesCount: 11,
+    revelationType: 'مكية',
+    estimatedWords: 36,
+    durationSeconds: 23,
+    recommendedFor: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'],
+    verses: [
+      { number: 1, text: 'الْقَارِعَةُ' },
+      { number: 2, text: 'مَا الْقَارِعَةُ' },
+      { number: 3, text: 'وَمَا أَدْرَاكَ مَا الْقَارِعَةُ' },
+      { number: 4, text: 'يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ' },
+      { number: 5, text: 'وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ' },
+      { number: 6, text: 'فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ' },
+      { number: 7, text: 'فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ' },
+      { number: 8, text: 'وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ' },
+      { number: 9, text: 'فَأُمُّهُ هَاوِيَةٌ' },
+      { number: 10, text: 'وَمَا أَدْرَاكَ مَا هِيَهْ' },
+      { number: 11, text: 'نَارٌ حَامِيَةٌ' }
+    ]
+  },
+  {
+    id: 99,
+    nameAr: 'الزلزلة',
+    englishName: 'Az-Zalzalah',
+    versesCount: 8,
+    revelationType: 'مدنية',
+    estimatedWords: 36,
+    durationSeconds: 22,
+    recommendedFor: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'],
+    verses: [
+      { number: 1, text: 'إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا' },
+      { number: 2, text: 'وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا' },
+      { number: 3, text: 'وَقَالَ الْإِنسَانُ مَا لَهَا' },
+      { number: 4, text: 'يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا' },
+      { number: 5, text: 'بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا' },
+      { number: 6, text: 'يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِّيُرَوْا أَعْمَالَهُمْ' },
+      { number: 7, text: 'فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ' },
+      { number: 8, text: 'وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ' }
     ]
   },
   {
@@ -198,6 +310,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 8,
     revelationType: 'مكية',
     estimatedWords: 34,
+    durationSeconds: 21,
     recommendedFor: ['fajr', 'isha'],
     verses: [
       { number: 1, text: 'وَالتِّينِ وَالزَّيْتُونِ' },
@@ -217,6 +330,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 8,
     revelationType: 'مكية',
     estimatedWords: 27,
+    durationSeconds: 14,
     recommendedFor: ['dhuhr', 'asr', 'maghrib'],
     verses: [
       { number: 1, text: 'أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ' },
@@ -236,6 +350,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 11,
     revelationType: 'مكية',
     estimatedWords: 40,
+    durationSeconds: 22,
     recommendedFor: ['fajr', 'dhuhr'],
     verses: [
       { number: 1, text: 'وَالضُّحَىٰ' },
@@ -258,6 +373,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 15,
     revelationType: 'مكية',
     estimatedWords: 54,
+    durationSeconds: 34,
     recommendedFor: ['fajr', 'isha'],
     verses: [
       { number: 1, text: 'وَالشَّمْسِ وَضُحَاهَا' },
@@ -306,31 +422,17 @@ export const QURAN_SURAHS: SurahItem[] = [
       { number: 18, text: 'إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ' },
       { number: 19, text: 'صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ' }
     ]
-  },
-  {
-    id: 255,
-    nameAr: 'آية الكرسي',
-    englishName: 'Ayat Al-Kursi',
-    versesCount: 1,
-    revelationType: 'مدنية',
-    estimatedWords: 50,
-    recommendedFor: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'nafilah'],
-    verses: [
-      { 
-        number: 1, 
-        text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ' 
-      }
-    ]
   }
 ];
 
 /**
  * Calculates estimated recitation duration in seconds.
- * Comfortable times to keep prayer rhythm natural and focused:
- * - 'slow' (مرتل متأنٍ وتدبر): ~1.35 sec/word
- * - 'medium' (معتدل متوازن): ~0.85 sec/word
+ * Uses exact configured durationSeconds when defined for a Surah.
  */
 export function calculateSurahDuration(surah: SurahItem, pace: RecitationPace): number {
+  if (typeof surah.durationSeconds === 'number') {
+    return surah.durationSeconds;
+  }
   const words = surah.estimatedWords || surah.versesCount * 4;
   let secondsPerWord = 0.85;
   if (pace === 'slow') secondsPerWord = 1.35;

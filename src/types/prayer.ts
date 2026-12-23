@@ -104,6 +104,7 @@ export interface SurahItem {
   verses: QuranAyah[];
   recommendedFor: ('fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha' | 'nafilah')[];
   estimatedWords: number;
+  durationSeconds?: number;
 }
 
 export type RecitationPace = 'slow' | 'medium';
@@ -155,80 +156,3 @@ export interface AppSettings {
   defaultPace: RecitationPace;
   autoAdvanceSteps: boolean;
 }
-
-export type DonationCategoryType = 
-  | 'all'
-  | 'sadaqah'
-  | 'app_support'
-  | 'orphan_care'
-  | 'mosque_care'
-  | 'zakat_khums'
-  | 'general';
-
-export interface BankAccount {
-  id: string;
-  bankName: string;
-  accountHolder: string;
-  iban: string;
-  accountNumber?: string;
-  swiftCode?: string;
-  currency: string;
-  country: string;
-  category: DonationCategoryType;
-  purposeTitleAr: string;
-  notesAr?: string;
-  digitalWalletType?: 'instapay' | 'stcpay' | 'vodafone_cash' | 'zain_cash' | 'cliq' | 'paypal' | 'other' | 'none';
-  digitalWalletHandle?: string;
-  isFeatured?: boolean;
-  isActive: boolean;
-  createdAt: number;
-}
-
-export type DonationScope = 'local_iraq' | 'international';
-
-export type PaymentMethodType = 
-  | 'zain_cash' 
-  | 'qi_card' 
-  | 'western_union' 
-  | 'visa_mastercard' 
-  | 'usdt_trc20' 
-  | 'usdt_erc20' 
-  | 'bank_transfer'
-  | 'other';
-
-export interface DonationChannel {
-  id: string;
-  type: PaymentMethodType;
-  scope: DonationScope;
-  titleAr: string;
-  providerName: string;
-  accountNumber: string; // Phone for ZainCash, Card number for QiCard, Wallet for USDT, IBAN for bank
-  accountHolder: string;
-  secondaryInfo?: string; // e.g. SWIFT, City/Country, Network name
-  country: string;
-  city?: string;
-  currency: string;
-  instructionsAr?: string;
-  qrCodeUrl?: string;
-  notesAr?: string;
-  isActive: boolean;
-  isFeatured?: boolean;
-  order: number;
-}
-
-export interface DonationTransferNotice {
-  id: string;
-  accountId?: string;
-  bankName: string;
-  paymentMethod?: string;
-  donorName?: string;
-  amount?: number;
-  currency: string;
-  referenceNumber?: string;
-  date: string;
-  note?: string;
-  receiptImageUrl?: string;
-  status?: 'pending' | 'verified' | 'rejected';
-  timestamp: number;
-}
-
