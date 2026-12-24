@@ -71,7 +71,7 @@ export function generatePrayerSteps(
   let paceMultiplier = 1.0;
   if (pace === 'slow') paceMultiplier = 1.35;
 
-  const fatihaDuration = Math.round(14 * paceMultiplier);
+  const fatihaDuration = Math.max(5, Math.round(calculateSurahDuration(fatiha, pace)));
   const surah1Duration = Math.max(5, Math.round(calculateSurahDuration(surah1, pace)));
   const surah2Duration = Math.max(5, Math.round(calculateSurahDuration(surah2, pace)));
   const takbirDuration = Math.max(3, Math.round(4 * paceMultiplier));

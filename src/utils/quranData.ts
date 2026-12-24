@@ -8,6 +8,7 @@ export const QURAN_SURAHS: SurahItem[] = [
     versesCount: 7,
     revelationType: 'مكية',
     estimatedWords: 29,
+    durationSeconds: 15,
     recommendedFor: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'nafilah'],
     verses: [
       { number: 1, text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
